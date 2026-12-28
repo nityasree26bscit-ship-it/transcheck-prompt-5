@@ -1,410 +1,628 @@
-(() => {
+(function () {
   "use strict";
 
-  const CATEGORIES = [
-    {
-      id: "birth",
-      title: "Birth Certificates",
-      subtitle: "Vital Record · Certified",
-      group: "vital",
-      badge: "Popular",
-      badgeType: "core",
-      color: "sky",
-      price: "$24/page",
-      turnaround: "24 hrs",
-      cert: "USCIS Included",
-      featured: true,
-      description:
-        "Accurate, word-for-word certified translations of official birth records accepted by USCIS, embassies, schools, and registrars worldwide.",
-      examples: [
-        "Long-Form Birth Certificate",
-        "Short-Form Birth Extract",
-        "Hospital Birth Record",
-        "Adoption Certificate",
-        "Late Registration Affidavit",
-        "Multilingual Civil Extract"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="m17.5 3.5 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/></svg>`
-    },
-    {
-      id: "marriage",
-      title: "Marriage Certificates",
-      subtitle: "Vital Record · Certified",
-      group: "vital",
-      badge: "Popular",
-      badgeType: "core",
-      color: "rose",
-      price: "$24/page",
-      turnaround: "24 hrs",
-      cert: "Embassy Ready",
-      featured: true,
-      description:
-        "Official translations of marriage licenses, civil union records, and divorce decrees formatted faithfully to preserve stamps, signatures, and seals.",
-      examples: [
-        "Civil Marriage Certificate",
-        "Religious Marriage Record",
-        "Marriage License & Application",
-        "Divorce Decree / Judgment",
-        "Certificate of No Impediment",
-        "Domestic Partnership Record"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M12 6.5 10.6 5a1.5 1.5 0 0 1 2.1-2.1L12 3.6l-.7-.7A1.5 1.5 0 0 1 13.4 5L12 6.5Z"/></svg>`
-    },
-    {
-      id: "educational",
-      title: "Educational Certificates",
-      subtitle: "Academic · Verified",
-      group: "education",
-      badge: "Core",
-      badgeType: "core",
-      color: "violet",
-      price: "$24/page",
-      turnaround: "24–36 hrs",
-      cert: "University Ready",
-      featured: true,
-      description:
-        "Transcripts, diplomas, and degree certificates translated accurately with clear grade tables and institution names for admissions and credential evaluations.",
-      examples: [
-        "Degree & Diploma Certificate",
-        "Academic Transcript / Marksheet",
-        "High School Leaving Certificate",
-        "Course Syllabus & Description",
-        "Recommendation Letter",
-        "Enrollment Verification Letter"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>`
-    },
-    {
-      id: "identity",
-      title: "Identity Documents",
-      subtitle: "ID & Travel · Fast Track",
-      group: "identity",
-      badge: "Core",
-      badgeType: "core",
-      color: "blue",
-      price: "$22/page",
-      turnaround: "12–24 hrs",
-      cert: "Certified Copy",
-      featured: true,
-      description:
-        "Fast, confidential translation of government-issued identification cards, passports, and driver's licenses with zero-retention privacy options.",
-      examples: [
-        "Passport Bio & Stamp Pages",
-        "National Identity Card",
-        "Driver's License (Front & Back)",
-        "Residence Permit / Green Card",
-        "Voter or Tax ID Card",
-        "Name Change Certificate"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h6M13 14h4"/></svg>`
-    },
-    {
-      id: "legal",
-      title: "Legal Documents",
-      subtitle: "Legal · Specialist",
-      group: "legal",
-      badge: "Specialist",
-      badgeType: "core",
-      color: "amber",
-      price: "$28/page",
-      turnaround: "24–48 hrs",
-      cert: "Notary Optional",
-      featured: true,
-      description:
-        "Handled exclusively by legal translation specialists using precise terminology for courts, law firms, notarizations, and cross-border agreements.",
-      examples: [
-        "Power of Attorney",
-        "Sworn Affidavits & Statements",
-        "Court Orders & Judgments",
-        "Contracts & Agreements",
-        "Property Deeds & Wills",
-        "Corporate Incorporation Papers"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7Z"/><path d="m19 7-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z"/><path d="M8 21h8"/></svg>`
-    },
-    {
-      id: "immigration",
-      title: "Immigration & Visa",
-      subtitle: "Travel · Official",
-      group: "identity",
-      badge: "Popular",
-      badgeType: "",
-      color: "teal",
-      price: "$24/page",
-      turnaround: "24 hrs",
-      cert: "USCIS Included",
-      featured: false,
-      description:
-        "Complete immigration packet translation covering visa filings, police clearance certificates, sponsorship letters, and residency dossiers.",
-      examples: [
-        "Visa Application Support Docs",
-        "Police Clearance Certificate",
-        "Sponsorship / Invitation Letter",
-        "Entry & Exit Travel History",
-        "Work Permit Documentation",
-        "Refugee / Asylum Filings"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>`
-    },
-    {
-      id: "medical",
-      title: "Medical & Health Records",
-      subtitle: "Healthcare · Confidential",
-      group: "vital",
-      badge: "NDA Protected",
-      badgeType: "",
-      color: "emerald",
-      price: "$26/page",
-      turnaround: "24–48 hrs",
-      cert: "Certified Copy",
-      featured: false,
-      description:
-        "Private, accurate translations of clinical notes, vaccination records, and insurance documentation reviewed by subject-matter linguists.",
-      examples: [
-        "Vaccination / Immunization Card",
-        "Discharge Summary",
-        "Lab & Diagnostic Reports",
-        "Medical Prescriptions",
-        "Health Insurance Claims",
-        "Doctor's Fitness Letter"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v6M9 11h6"/></svg>`
-    },
-    {
-      id: "financial",
-      title: "Financial & Tax Records",
-      subtitle: "Official · Confidential",
-      group: "legal",
-      badge: "Encrypted",
-      badgeType: "",
-      color: "blue",
-      price: "$25/page",
-      turnaround: "24–48 hrs",
-      cert: "Certified Copy",
-      featured: false,
-      description:
-        "Precise formatting of bank statements, tax returns, payslips, and employment letters required for loans, visas, and audits.",
-      examples: [
-        "Bank Account Statements",
-        "Annual Tax Returns",
-        "Salary Slips & Pay Stubs",
-        "Employment Verification Letter",
-        "Audit & Balance Reports",
-        "Proof of Funds Letter"
-      ],
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5"/><path d="M9 11h6"/></svg>`
-    }
-  ];
+  const state = {
+    route: "home",
+    categoryGroup: "all",
+    searchQuery: "",
+    searchCategory: "all",
+    certFilter: "all",
+    speedFilter: "all",
+    activeDocId: null,
+    selectedSpeed: "standard"
+  };
 
-  let activeFilter = "all";
-  let searchQuery = "";
-  let currentCategory = null;
+  const categoryMap = new Map(window.CATEGORIES.map((c) => [c.id, c]));
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  // Cached DOM references
+  const els = {
+    sidebar: document.getElementById("sidebar"),
+    sidebarBackdrop: document.getElementById("sidebarBackdrop"),
+    mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+    sidebarClose: document.getElementById("sidebarClose"),
+    topbarSearchForm: document.getElementById("topbarSearchForm"),
+    topbarSearchInput: document.getElementById("topbarSearchInput"),
+    heroSearchForm: document.getElementById("heroSearchForm"),
+    heroSearchInput: document.getElementById("heroSearchInput"),
+    servicesGrid: document.getElementById("servicesGrid"),
+    homeCategoryGrid: document.getElementById("homeCategoryGrid"),
+    popularDocsList: document.getElementById("popularDocsList"),
+    categoriesGrid: document.getElementById("categoriesGrid"),
+    categoryGroupFilters: document.getElementById("categoryGroupFilters"),
+    mainSearchInput: document.getElementById("mainSearchInput"),
+    clearSearchBtn: document.getElementById("clearSearchBtn"),
+    searchCategoryChips: document.getElementById("searchCategoryChips"),
+    certFilter: document.getElementById("certFilter"),
+    speedFilter: document.getElementById("speedFilter"),
+    searchResultCount: document.getElementById("searchResultCount"),
+    searchResultsGrid: document.getElementById("searchResultsGrid"),
+    searchEmptyState: document.getElementById("searchEmptyState"),
+    resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+    navCategoryCount: document.getElementById("navCategoryCount"),
+    navDocCount: document.getElementById("navDocCount"),
+    homeTotalDocs: document.getElementById("homeTotalDocs"),
+    newTranslationBtn: document.getElementById("newTranslationBtn"),
+    openRequestFromSidebar: document.getElementById("openRequestFromSidebar"),
+    docModalBackdrop: document.getElementById("docModalBackdrop"),
+    modalCloseBtn: document.getElementById("modalCloseBtn"),
+    modalCancelBtn: document.getElementById("modalCancelBtn"),
+    modalRequestBtn: document.getElementById("modalRequestBtn"),
+    modalIcon: document.getElementById("modalIcon"),
+    modalCategory: document.getElementById("modalCategory"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalBody: document.getElementById("modalBody"),
+    modalPrice: document.getElementById("modalPrice"),
+    toast: document.getElementById("toast")
+  };
+
+  let toastTimer = null;
+
+  // Helpers
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function highlightMatch(text, query) {
+    const safe = escapeHtml(text);
+    const trimmed = query.trim();
+    if (!trimmed) return safe;
+
+    const terms = trimmed
+      .split(/\s+/)
+      .filter((t) => t.length >= 2)
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+
+    if (!terms.length) return safe;
+    const regex = new RegExp(`(${terms.join("|")})`, "gi");
+    return safe.replace(regex, "<mark>$1</mark>");
+  }
+
+  function getDocCountByCategory(catId) {
+    return window.DOCUMENTS.filter((d) => d.categoryId === catId).length;
+  }
 
   function showToast(message) {
-    const container = $("#toast-container");
-    const el = document.createElement("div");
-    el.className = "toast";
-    el.textContent = message;
-    container.appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = "0";
-      el.style.transition = "opacity 0.25s ease";
-      setTimeout(() => el.remove(), 260);
-    }, 3000);
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.toast.hidden = true;
+    }, 3200);
   }
 
-  function renderCategories() {
-    const grid = $("#categories-grid");
-    const empty = $("#empty-state");
-    const summary = $("#results-summary");
-    const q = searchQuery.trim().toLowerCase();
+  function closeSidebar() {
+    els.sidebar.classList.remove("open");
+    els.sidebarBackdrop.classList.remove("open");
+  }
 
-    const filtered = CATEGORIES.filter((cat) => {
-      const matchesGroup = activeFilter === "all" || cat.group === activeFilter;
-      if (!matchesGroup) return false;
-      if (!q) return true;
-      return (
-        cat.title.toLowerCase().includes(q) ||
-        cat.description.toLowerCase().includes(q) ||
-        cat.subtitle.toLowerCase().includes(q) ||
-        cat.examples.some((ex) => ex.toLowerCase().includes(q))
-      );
+  function openSidebar() {
+    els.sidebar.classList.add("open");
+    els.sidebarBackdrop.classList.add("open");
+  }
+
+  // Navigation
+  function navigate(route, options = {}) {
+    state.route = route;
+
+    document.querySelectorAll(".view").forEach((view) => {
+      view.classList.toggle("active", view.id === `view-${route}`);
     });
 
-    $("#stat-count").textContent = String(CATEGORIES.length);
-    summary.textContent = `Showing ${filtered.length} of ${CATEGORIES.length} public document categories.`;
+    document.querySelectorAll(".nav-item[data-route]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.route === route);
+    });
 
-    if (!filtered.length) {
-      grid.innerHTML = "";
-      empty.classList.remove("hidden");
-      return;
+    if (route === "search") {
+      if (typeof options.query === "string") {
+        state.searchQuery = options.query;
+      }
+      if (typeof options.category === "string") {
+        state.searchCategory = options.category;
+      }
+      if (typeof options.cert === "string") {
+        state.certFilter = options.cert;
+      }
+      if (typeof options.speed === "string") {
+        state.speedFilter = options.speed;
+      }
+      syncSearchInputs();
+      renderSearchCategoryChips();
+      renderSearchResults();
+      if (options.focusSearch) {
+        setTimeout(() => els.mainSearchInput.focus(), 40);
+      }
     }
 
-    empty.classList.add("hidden");
-    grid.innerHTML = filtered
-      .map(
-        (cat) => `
-      <article class="cat-card ${cat.featured ? "featured" : ""}" tabindex="0" role="button" aria-label="View ${cat.title} details" data-cat-id="${cat.id}">
-        <div class="cat-top">
-          <div class="cat-icon ${cat.color}" aria-hidden="true">${cat.icon}</div>
-          <span class="cat-badge ${cat.badgeType}">${cat.badge}</span>
+    if (route === "categories") {
+      renderCategories();
+    }
+
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function syncSearchInputs() {
+    els.mainSearchInput.value = state.searchQuery;
+    els.topbarSearchInput.value = state.searchQuery;
+    els.certFilter.value = state.certFilter;
+    els.speedFilter.value = state.speedFilter;
+    els.clearSearchBtn.hidden = !state.searchQuery.trim();
+  }
+
+  // Render Home Page
+  function renderHome() {
+    els.navCategoryCount.textContent = String(window.CATEGORIES.length);
+    els.navDocCount.textContent = String(window.DOCUMENTS.length);
+    els.homeTotalDocs.textContent = `${window.DOCUMENTS.length} Documents`;
+
+    els.servicesGrid.innerHTML = window.SERVICES.map(
+      (s) => `
+      <article class="service-card">
+        <div class="service-top">
+          <div class="stat-icon ${s.iconClass}">${window.ICONS[s.icon]}</div>
+          <span class="badge ${s.badgeClass}">${escapeHtml(s.badge)}</span>
         </div>
-        <div class="cat-body">
-          <h3>${cat.title}</h3>
-          <p class="cat-desc">${cat.description}</p>
-          <div class="cat-chips">
-            ${cat.examples.slice(0, 2).map((ex) => `<span class="cat-chip">${ex}</span>`).join("")}
-            <span class="cat-chip">+${cat.examples.length - 2} more</span>
-          </div>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p>${escapeHtml(s.description)}</p>
+        <div class="service-footer">
+          <span>${escapeHtml(s.turnaround)}</span>
+          <span class="price-inline">${escapeHtml(s.price)}</span>
         </div>
-        <div class="cat-foot">
-          <span class="cat-price">${cat.price} · ${cat.turnaround}</span>
-          <span class="cat-action">View →</span>
-        </div>
+        <button class="btn btn-secondary btn-sm full-width" type="button" data-service-filter="${escapeHtml(s.searchTerm)}">
+          View eligible documents
+        </button>
       </article>`
-      )
+    ).join("");
+
+    // Show the 5 requested core categories + 1 extra for balanced 3x2 grid
+    const featured = window.CATEGORIES.slice(0, 6);
+    els.homeCategoryGrid.innerHTML = featured
+      .map((cat) => {
+        const count = getDocCountByCategory(cat.id);
+        return `
+        <button class="mini-cat-card" type="button" data-open-cat="${cat.id}">
+          <div class="mini-cat-icon ${cat.colorClass}">${window.ICONS[cat.icon]}</div>
+          <div>
+            <div class="mini-cat-title">${escapeHtml(cat.name)}</div>
+            <div class="mini-cat-count">${count} document${count === 1 ? "" : "s"}</div>
+          </div>
+        </button>`;
+      })
       .join("");
 
-    $$("[data-cat-id]", grid).forEach((card) => {
-      const open = () => openModal(card.dataset.catId);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
+    const popularDocs = window.DOCUMENTS.filter((d) => d.popular).slice(0, 5);
+    els.popularDocsList.innerHTML = popularDocs
+      .map((doc) => {
+        const cat = categoryMap.get(doc.categoryId);
+        return `
+        <button class="popular-item" type="button" data-open-doc="${doc.id}">
+          <div>
+            <strong>${escapeHtml(doc.title)}</strong>
+            <span>${escapeHtml(cat ? cat.name : "")} · ${escapeHtml(doc.certification)}</span>
+          </div>
+          <span class="popular-price">$${doc.price}</span>
+        </button>`;
+      })
+      .join("");
   }
 
-  function openModal(catId) {
-    const cat = CATEGORIES.find((c) => c.id === catId);
-    if (!cat) return;
-    currentCategory = cat;
+  // Render Document Categories Page
+  function renderCategories() {
+    const list =
+      state.categoryGroup === "all"
+        ? window.CATEGORIES
+        : window.CATEGORIES.filter((c) => c.group === state.categoryGroup);
 
-    const iconEl = $("#modal-icon");
-    iconEl.className = `cat-icon ${cat.color}`;
-    iconEl.innerHTML = cat.icon;
-
-    $("#modal-title").textContent = cat.title;
-    $("#modal-subtitle").textContent = cat.subtitle;
-    $("#modal-desc").textContent = cat.description;
-    $("#modal-eta").textContent = cat.turnaround;
-    $("#modal-price").textContent = cat.price;
-    $("#modal-cert").textContent = cat.cert;
-    $("#modal-examples").innerHTML = cat.examples.map((ex) => `<li>${ex}</li>`).join("");
-
-    $("#detail-modal").classList.remove("hidden");
+    els.categoriesGrid.innerHTML = list
+      .map((cat) => {
+        const count = getDocCountByCategory(cat.id);
+        return `
+        <article class="category-card">
+          <div class="category-card-head">
+            <div class="category-icon-lg ${cat.colorClass}">${window.ICONS[cat.icon]}</div>
+            <span class="badge ${cat.badgeClass}">${count} docs</span>
+          </div>
+          <h3>${escapeHtml(cat.name)}</h3>
+          <p class="category-desc">${escapeHtml(cat.description)}</p>
+          <div class="category-examples">
+            ${cat.examples.map((ex) => `<span class="example-pill">${escapeHtml(ex)}</span>`).join("")}
+          </div>
+          <div class="category-meta">
+            <span>Turnaround: <strong>${escapeHtml(cat.turnaround)}</strong></span>
+            <span>From <strong>${escapeHtml(cat.startingPrice)}</strong></span>
+          </div>
+          <button class="btn btn-primary btn-sm full-width" type="button" data-open-cat="${cat.id}">
+            View ${escapeHtml(cat.name)}
+          </button>
+        </article>`;
+      })
+      .join("");
   }
 
-  function closeModal() {
-    $("#detail-modal").classList.add("hidden");
+  // Render Search Category Filter Chips
+  function renderSearchCategoryChips() {
+    const allChip = `
+      <button class="search-chip ${state.searchCategory === "all" ? "active" : ""}" type="button" data-search-cat="all">
+        All (${window.DOCUMENTS.length})
+      </button>`;
+
+    const catChips = window.CATEGORIES.map((cat) => {
+      const count = getDocCountByCategory(cat.id);
+      const active = state.searchCategory === cat.id ? "active" : "";
+      return `
+      <button class="search-chip ${active}" type="button" data-search-cat="${cat.id}">
+        ${escapeHtml(cat.name)} (${count})
+      </button>`;
+    }).join("");
+
+    els.searchCategoryChips.innerHTML = allChip + catChips;
   }
 
-  function initTheme() {
-    const saved = localStorage.getItem("transcheck-theme");
-    const preferred =
-      saved ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", preferred);
+  // Score and filter documents for quick, accurate search
+  function getFilteredDocuments() {
+    const rawQuery = state.searchQuery.trim().toLowerCase();
+    const terms = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+
+    return window.DOCUMENTS.map((doc) => {
+      const cat = categoryMap.get(doc.categoryId);
+      if (state.searchCategory !== "all" && doc.categoryId !== state.searchCategory) return null;
+      if (state.certFilter !== "all" && doc.certification !== state.certFilter) return null;
+      if (state.speedFilter === "express" && !doc.expressAvailable) return null;
+
+      if (!terms.length) {
+        return { doc, cat, score: doc.popular ? 2 : 1 };
+      }
+
+      const title = doc.title.toLowerCase();
+      const catName = cat ? cat.name.toLowerCase() : "";
+      const desc = doc.description.toLowerCase();
+      const cert = doc.certification.toLowerCase();
+      const keywords = doc.keywords.join(" ").toLowerCase();
+      const accepted = doc.acceptedBy.join(" ").toLowerCase();
+      const combined = `${title} ${catName} ${desc} ${cert} ${keywords} ${accepted}`;
+
+      // Every query token must match somewhere for accurate narrowing
+      let score = 0;
+      for (const term of terms) {
+        if (!combined.includes(term)) return null;
+        if (title === rawQuery) score += 20;
+        else if (title.startsWith(term)) score += 10;
+        else if (title.includes(term)) score += 7;
+        if (catName.includes(term)) score += 5;
+        if (keywords.includes(term)) score += 4;
+        if (desc.includes(term)) score += 2;
+        if (cert.includes(term) || accepted.includes(term)) score += 2;
+      }
+
+      if (doc.popular) score += 1;
+      return { doc, cat, score };
+    })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title));
   }
 
+  // Render Search Results
+  function renderSearchResults() {
+    const results = getFilteredDocuments();
+    const total = results.length;
+    const queryLabel = state.searchQuery.trim()
+      ? ` for "${state.searchQuery.trim()}"`
+      : "";
+    const catObj =
+      state.searchCategory !== "all" ? categoryMap.get(state.searchCategory) : null;
+    const catLabel = catObj ? ` in ${catObj.name}` : "";
+
+    els.searchResultCount.textContent =
+      total === 1
+        ? `Showing 1 document${queryLabel}${catLabel}`
+        : `Showing ${total} documents${queryLabel}${catLabel}`;
+
+    els.searchEmptyState.hidden = total > 0;
+    els.searchResultsGrid.hidden = total === 0;
+
+    els.searchResultsGrid.innerHTML = results
+      .map(({ doc, cat }) => {
+        const iconClass = cat ? cat.colorClass : "icon-blue";
+        const badgeClass = cat ? cat.badgeClass : "badge-blue";
+        const iconSvg = cat ? window.ICONS[cat.icon] : window.ICONS.shield;
+
+        return `
+        <article class="result-card">
+          <div class="result-top">
+            <div class="result-icon ${iconClass}">${iconSvg}</div>
+            <div class="result-title-wrap">
+              <h3>${highlightMatch(doc.title, state.searchQuery)}</h3>
+              <span class="badge ${badgeClass}">${escapeHtml(cat ? cat.name : "")}</span>
+            </div>
+          </div>
+
+          <p class="result-desc">${highlightMatch(doc.description, state.searchQuery)}</p>
+
+          <div class="result-specs">
+            <span>Type: <strong>${escapeHtml(doc.certification)}</strong></span>
+            <span>Turnaround: <strong>${escapeHtml(doc.turnaround)}</strong></span>
+            <span>Accepted by: <strong>${escapeHtml(doc.acceptedBy.slice(0, 2).join(", "))}</strong></span>
+          </div>
+
+          <div class="result-footer">
+            <div>
+              <span class="price-inline">$${doc.price}</span>
+              <span style="font-size:12px;color:var(--text-muted)"> base fee</span>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" data-open-doc="${doc.id}">
+              View Details
+            </button>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  // Modal
+  function openDocModal(docId) {
+    const doc = window.DOCUMENTS.find((d) => d.id === docId);
+    if (!doc) return;
+    const cat = categoryMap.get(doc.categoryId);
+
+    state.activeDocId = doc.id;
+    state.selectedSpeed = "standard";
+
+    els.modalIcon.className = `modal-icon ${cat ? cat.colorClass : "icon-blue"}`;
+    els.modalIcon.innerHTML = cat ? window.ICONS[cat.icon] : window.ICONS.shield;
+    els.modalCategory.textContent = cat ? cat.name : "Public Document";
+    els.modalTitle.textContent = doc.title;
+
+    els.modalBody.innerHTML = `
+      <p class="modal-desc">${escapeHtml(doc.description)}</p>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <span>Certification Type</span>
+          <strong>${escapeHtml(doc.certification)} Translation</strong>
+        </div>
+        <div class="detail-box">
+          <span>Standard Turnaround</span>
+          <strong>${escapeHtml(doc.turnaround)}</strong>
+        </div>
+        <div class="detail-box" style="grid-column: 1 / -1">
+          <span>Commonly Accepted By</span>
+          <strong>${escapeHtml(doc.acceptedBy.join(" • "))}</strong>
+        </div>
+      </div>
+
+      <div class="modal-option-group">
+        <div class="modal-option-label">Choose Delivery Speed</div>
+        <div class="option-toggle-row">
+          <button type="button" class="option-pill active" data-speed-opt="standard">
+            <strong>Standard Delivery</strong>
+            <span>${escapeHtml(doc.turnaround)} · $${doc.price}</span>
+          </button>
+          <button type="button" class="option-pill" data-speed-opt="express">
+            <strong>Express 24-Hour</strong>
+            <span>Priority QA · $${doc.price + 18}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-option-group">
+        <div class="modal-option-label">Submission Checklist</div>
+        <ul class="checklist">
+          ${doc.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+
+    els.modalPrice.textContent = `$${doc.price}`;
+    els.docModalBackdrop.hidden = false;
+  }
+
+  function closeDocModal() {
+    els.docModalBackdrop.hidden = true;
+    state.activeDocId = null;
+  }
+
+  // Event Listeners
   function bindEvents() {
-    const searchInput = $("#category-search");
-    const clearBtn = $("#search-clear");
+    // Sidebar mobile controls
+    els.mobileMenuBtn.addEventListener("click", openSidebar);
+    els.sidebarClose.addEventListener("click", closeSidebar);
+    els.sidebarBackdrop.addEventListener("click", closeSidebar);
 
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      clearBtn.classList.toggle("hidden", !searchQuery.trim());
-      renderCategories();
-    });
-
-    clearBtn.addEventListener("click", () => {
-      searchQuery = "";
-      searchInput.value = "";
-      clearBtn.classList.add("hidden");
-      renderCategories();
-      searchInput.focus();
-    });
-
-    $$("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        $$("[data-filter]").forEach((b) => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", String(b === btn));
+    // Delegated clicks
+    document.addEventListener("click", (e) => {
+      const routeBtn = e.target.closest("[data-route]");
+      if (routeBtn) {
+        navigate(routeBtn.dataset.route, {
+          focusSearch: routeBtn.dataset.route === "search"
         });
-        renderCategories();
-      });
+        return;
+      }
+
+      const quickCat = e.target.closest("[data-quick-cat]");
+      if (quickCat) {
+        navigate("search", { category: quickCat.dataset.quickCat, query: "", cert: "all", speed: "all" });
+        return;
+      }
+
+      const openCat = e.target.closest("[data-open-cat]");
+      if (openCat) {
+        navigate("search", { category: openCat.dataset.openCat, query: "", cert: "all", speed: "all" });
+        return;
+      }
+
+      const searchTermBtn = e.target.closest("[data-search-term]");
+      if (searchTermBtn) {
+        navigate("search", {
+          query: searchTermBtn.dataset.searchTerm,
+          category: "all",
+          cert: "all",
+          speed: "all"
+        });
+        return;
+      }
+
+      const serviceBtn = e.target.closest("[data-service-filter]");
+      if (serviceBtn) {
+        const term = serviceBtn.dataset.serviceFilter;
+        if (term === "express") {
+          navigate("search", { query: "", category: "all", cert: "all", speed: "express" });
+        } else {
+          navigate("search", { query: "", category: "all", cert: term, speed: "all" });
+        }
+        return;
+      }
+
+      const searchCatChip = e.target.closest("[data-search-cat]");
+      if (searchCatChip) {
+        state.searchCategory = searchCatChip.dataset.searchCat;
+        renderSearchCategoryChips();
+        renderSearchResults();
+        return;
+      }
+
+      const openDoc = e.target.closest("[data-open-doc]");
+      if (openDoc) {
+        openDocModal(openDoc.dataset.openDoc);
+        return;
+      }
+
+      const speedOpt = e.target.closest("[data-speed-opt]");
+      if (speedOpt && state.activeDocId) {
+        const doc = window.DOCUMENTS.find((d) => d.id === state.activeDocId);
+        if (!doc) return;
+        state.selectedSpeed = speedOpt.dataset.speedOpt;
+        els.modalBody.querySelectorAll("[data-speed-opt]").forEach((btn) => {
+          btn.classList.toggle("active", btn === speedOpt);
+        });
+        const total = state.selectedSpeed === "express" ? doc.price + 18 : doc.price;
+        els.modalPrice.textContent = `$${total}`;
+      }
     });
 
-    $("#reset-filters-btn").addEventListener("click", () => {
-      activeFilter = "all";
-      searchQuery = "";
-      searchInput.value = "";
-      clearBtn.classList.add("hidden");
-      $$("[data-filter]").forEach((b) => {
-        const isAll = b.dataset.filter === "all";
-        b.classList.toggle("active", isAll);
-        b.setAttribute("aria-selected", String(isAll));
+    // Category group filter chips
+    els.categoryGroupFilters.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-group]");
+      if (!chip) return;
+      state.categoryGroup = chip.dataset.group;
+      els.categoryGroupFilters.querySelectorAll(".filter-chip").forEach((b) => {
+        b.classList.toggle("active", b === chip);
       });
       renderCategories();
     });
 
-    const gridBtn = $("#view-grid-btn");
-    const listBtn = $("#view-list-btn");
-    const gridEl = $("#categories-grid");
-
-    gridBtn.addEventListener("click", () => {
-      gridEl.classList.remove("list-view");
-      gridBtn.classList.add("active");
-      gridBtn.setAttribute("aria-pressed", "true");
-      listBtn.classList.remove("active");
-      listBtn.setAttribute("aria-pressed", "false");
-    });
-
-    listBtn.addEventListener("click", () => {
-      gridEl.classList.add("list-view");
-      listBtn.classList.add("active");
-      listBtn.setAttribute("aria-pressed", "true");
-      gridBtn.classList.remove("active");
-      gridBtn.setAttribute("aria-pressed", "false");
-    });
-
-    $("#theme-toggle").addEventListener("click", () => {
-      const next =
-        document.documentElement.getAttribute("data-theme") === "dark"
-          ? "light"
-          : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("transcheck-theme", next);
-    });
-
-    $("#header-upload-btn").addEventListener("click", () => openModal("birth"));
-    $("#bundle-btn").addEventListener("click", () => {
-      showToast("Multi-document bundle request started — pick your first category.");
-      openModal("birth");
-    });
-
-    $$("[data-close-modal]").forEach((el) => el.addEventListener("click", closeModal));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-
-    $("#quick-request-form").addEventListener("submit", (e) => {
+    // Topbar search
+    els.topbarSearchForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const from = $("#req-from").value;
-      const to = $("#req-to").value;
-      const title = currentCategory ? currentCategory.title : "Public Document";
-      closeModal();
-      showToast(`Started ${title} translation request (${from} → ${to}).`);
+      navigate("search", {
+        query: els.topbarSearchInput.value,
+        category: "all"
+      });
+    });
+
+    els.topbarSearchInput.addEventListener("input", () => {
+      if (state.route === "search") {
+        state.searchQuery = els.topbarSearchInput.value;
+        els.mainSearchInput.value = state.searchQuery;
+        els.clearSearchBtn.hidden = !state.searchQuery.trim();
+        renderSearchResults();
+      }
+    });
+
+    // Hero search
+    els.heroSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      navigate("search", {
+        query: els.heroSearchInput.value,
+        category: "all",
+        cert: "all",
+        speed: "all"
+      });
+    });
+
+    // Main search input (instant results)
+    els.mainSearchInput.addEventListener("input", () => {
+      state.searchQuery = els.mainSearchInput.value;
+      els.topbarSearchInput.value = state.searchQuery;
+      els.clearSearchBtn.hidden = !state.searchQuery.trim();
+      renderSearchResults();
+    });
+
+    els.clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      syncSearchInputs();
+      renderSearchResults();
+      els.mainSearchInput.focus();
+    });
+
+    els.certFilter.addEventListener("change", () => {
+      state.certFilter = els.certFilter.value;
+      renderSearchResults();
+    });
+
+    els.speedFilter.addEventListener("change", () => {
+      state.speedFilter = els.speedFilter.value;
+      renderSearchResults();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      state.searchCategory = "all";
+      state.certFilter = "all";
+      state.speedFilter = "all";
+      syncSearchInputs();
+      renderSearchCategoryChips();
+      renderSearchResults();
+    });
+
+    // New translation CTA buttons
+    const jumpToSearch = () => {
+      navigate("search", { focusSearch: true });
+      showToast("Select a document to start your translation request.");
+    };
+    els.newTranslationBtn.addEventListener("click", jumpToSearch);
+    els.openRequestFromSidebar.addEventListener("click", jumpToSearch);
+
+    // Modal controls
+    els.modalCloseBtn.addEventListener("click", closeDocModal);
+    els.modalCancelBtn.addEventListener("click", closeDocModal);
+    els.docModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === els.docModalBackdrop) closeDocModal();
+    });
+
+    els.modalRequestBtn.addEventListener("click", () => {
+      const doc = window.DOCUMENTS.find((d) => d.id === state.activeDocId);
+      if (!doc) return;
+      const speedLabel = state.selectedSpeed === "express" ? "Express 24-Hour" : "Standard";
+      closeDocModal();
+      showToast(`Started ${speedLabel} translation request for "${doc.title}".`);
+    });
+
+    // Keyboard shortcuts: "/" focuses search, "Escape" closes modal
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        if (state.route === "search") {
+          els.mainSearchInput.focus();
+        } else {
+          els.topbarSearchInput.focus();
+        }
+      } else if (e.key === "Escape") {
+        if (!els.docModalBackdrop.hidden) closeDocModal();
+        closeSidebar();
+      }
     });
   }
 
-  initTheme();
+  // Initialize
+  renderHome();
   renderCategories();
+  renderSearchCategoryChips();
+  renderSearchResults();
   bindEvents();
+  navigate("categories");
 })();
